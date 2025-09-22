@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz - Digital Guidance Platform</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Find Your Ideal Stream</h1>
+  </header>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="courses.html">Courses</a>
+    <a href="colleges.html">Colleges</a>
+    <a href="timeline.html">Timeline</a>
+    <a href="profile.html">Profile</a>
+    <a href="quiz.html">Quiz</a>
+  </nav>
+
+  <div class="container" style="max-width:700px; margin:auto;">
+    <div class="card">
+      <form id="quizForm">
+        <p>1. Do you enjoy solving Math & Science problems?</p>
+        <label><input type="radio" name="q1" value="science"> Yes</label>
+        <label><input type="radio" name="q1" value="arts"> No</label>
+
+        <p>2. Are you interested in Business, Accounts, or Finance?</p>
+        <label><input type="radio" name="q2" value="commerce"> Yes</label>
+        <label><input type="radio" name="q2" value="arts"> No</label>
+
+        <p>3. Do you enjoy Social Sciences, History, or Literature?</p>
+        <label><input type="radio" name="q3" value="arts"> Yes</label>
+        <label><input type="radio" name="q3" value="science"> No</label>
+
+        <button type="submit">Get Suggestion</button>
+      </form>
+
+      <div id="result" class="card" style="margin-top:20px; background:#e7f4ff; border-left:5px solid #004aad;">
+        <h3>Suggested Stream will appear here</h3>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("quizForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const q1 = document.querySelector("input[name='q1']:checked")?.value;
+      const q2 = document.querySelector("input[name='q2']:checked")?.value;
+      const q3 = document.querySelector("input[name='q3']:checked")?.value;
+
+      let suggestion = "Arts";
+      if (q1 === "science" || q3 === "science") suggestion = "Science";
+      else if (q2 === "commerce") suggestion = "Commerce";
+
+      document.getElementById("result").innerHTML = `<h3>Suggested Stream: ${suggestion}</h3>`;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Profile - Digital Guidance Platform</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Create Your Profile</h1>
+  </header>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="courses.html">Courses</a>
+    <a href="colleges.html">Colleges</a>
+    <a href="timeline.html">Timeline</a>
+    <a href="profile.html">Profile</a>
+    <a href="quiz.html">Quiz</a>
+  </nav>
+
+  <div class="container">
+    <div class="card" style="max-width:600px; margin:auto;">
+      <form id="profileForm">
+        <label>Full Name</label>
+        <input type="text" placeholder="Enter your name" required>
+
+        <label>Age</label>
+        <input type="number" placeholder="Enter your age" required>
+
+        <label>Class</label>
+        <select required>
+          <option value="">Select Class</option>
+          <option value="10">10th</option>
+          <option value="12">12th</option>
+        </select>
+
+        <label>Interests</label>
+        <input type="text" placeholder="E.g. Science, Business, Arts" required>
+
+        <button type="submit">Save Profile</button>
+      </form>
+
+      <div class="card" id="savedProfile" style="margin-top:20px; background:#e7f4ff; border-left:5px solid #004aad;">
+        <h3>Saved Profile</h3>
+        <p>No data saved yet.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('profileForm');
+    const savedBox = document.getElementById('savedProfile').querySelector('p');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = {
+        name: form[0].value,
+        age: form[1].value,
+        class: form[2].value,
+        interest: form[3].value
+      };
+      savedBox.innerHTML = `
+        Name: ${data.name} <br>
+        Age: ${data.age} <br>
+        Class: ${data.class} <br>
+        Interests: ${data.interest}
+      `;
+      form.reset();
+    });
+  </script>
+</body>
+</html>
